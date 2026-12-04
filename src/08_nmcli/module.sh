@@ -11,6 +11,7 @@ printf "${bnc}\n    List connections:\n%s${nc}\n" "${nm_show_dev}";
 nmcli_import_con() {
 ask "Импортировать конфиг из файла:[${nc}${NMCLI_DEF_CONF}${bnc}]?" "" iconf;
 [[ -z "$iconf" ]] && iconf="$NMCLI_DEF_CONF"
+#nmcli connection add type vpn ifname awg0 con-name awg-test vpn-type amneziawg
 _imp=$(nmcli c import type amneziawg file ${iconf} | awk '{print "    " $0}')
 printf "\n    Импорт конфига $iconf:${byel}\n%s\n${nc}" "${_imp}";
 _conName=$(nmcli -c yes con modify ${NMCLI_DEF_IFACE} connection.interface-name ${NMCLI_DEF_IFACE} | awk '{print "    " $0}')
